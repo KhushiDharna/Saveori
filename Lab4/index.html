@@ -1,0 +1,396 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="Saveori Food Waste Field Companion">
+  <title>Saveori | Field Companion</title>
+
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+
+  <script src="./app.js" defer></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">S</span>
+      <span>
+        <strong>saveori</strong>
+        <small>FIELD COMPANION · R277</small>
+      </span>
+    </a>
+
+    <div class="topbar-right">
+      <span id="networkBadge" class="status-badge offline">
+        <span class="status-dot"></span> Offline
+      </span>
+      <span class="profile-avatar">K</span>
+    </div>
+  </header>
+
+  <main class="app-shell" id="home">
+
+    <section class="welcome-section">
+      <div>
+        <p class="eyebrow">FOOD OPERATIONS · FIELD LOG</p>
+        <h1>Good day, <span id="userGreeting">Khushi</span>.</h1>
+        <p class="welcome-copy">
+          Record food waste observations, track locations and understand
+          patterns in your food operations.
+        </p>
+      </div>
+
+      <div class="date-card">
+        <span class="date-icon">◷</span>
+        <span>
+          <small>YOUR FIELD LOG</small>
+          <strong id="todayDate">Today's records</strong>
+        </span>
+      </div>
+    </section>
+
+    <nav class="section-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#overview">Overview</a>
+      <a class="nav-link" href="#new-entry">New entry</a>
+      <a class="nav-link" href="#records">Records</a>
+      <a class="nav-link" href="#insights">Insights</a>
+      <a class="nav-link" href="#settings">Settings</a>
+    </nav>
+
+    <section class="stats-grid" id="overview">
+      <article class="stat-card">
+        <span class="stat-label">TOTAL OBSERVATIONS</span>
+        <strong id="totalEntries">0</strong>
+        <span class="stat-note">Saved field entries</span>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">FOOD WASTE RECORDED</span>
+        <strong id="totalWaste">0 <small>kg</small></strong>
+        <span class="stat-note">Across observations</span>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">LOCATIONS CAPTURED</span>
+        <strong id="locationCount">0</strong>
+        <span class="stat-note">Location-tagged entries</span>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">THIS SESSION</span>
+        <strong id="sessionCount">0</strong>
+        <span class="stat-note">Entries added in this tab</span>
+      </article>
+    </section>
+
+    <section class="content-grid">
+
+      <section class="panel entry-panel" id="new-entry">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">FIELD OBSERVATION</p>
+            <h2>Record an entry</h2>
+            <p class="muted">Capture a food waste observation.</p>
+          </div>
+          <span class="step-number">01 / LOG</span>
+        </div>
+
+        <div class="location-box">
+          <div class="location-symbol">⌖</div>
+
+          <div class="location-copy">
+            <strong>Field location</strong>
+            <span id="locationStatus">Location not captured yet.</span>
+            <small id="locationAccuracy">Coordinates will appear here.</small>
+          </div>
+
+          <button type="button" class="button button-outline button-small"
+            id="captureLocation">
+            Capture location
+          </button>
+        </div>
+
+        <form id="entryForm">
+          <div class="form-grid">
+
+            <label class="field full-width">
+              <span>Observation title</span>
+              <input id="entryTitle" name="title" type="text"
+                placeholder="e.g. Evening kitchen stock check"
+                maxlength="80" required>
+            </label>
+
+            <label class="field">
+              <span>Food waste quantity (kg)</span>
+              <input id="wasteAmount" name="amount" type="number"
+                min="0" step="0.01" placeholder="e.g. 2.5" required>
+            </label>
+
+            <label class="field">
+              <span>Food category</span>
+              <select id="foodCategory" name="category" required>
+                <option value="">Select category</option>
+                <option value="Vegetables">Vegetables</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Grains">Grains</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Prepared food">Prepared food</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+
+            <label class="field full-width">
+              <span>Observation notes</span>
+              <textarea id="entryNotes" name="notes" rows="3"
+                placeholder="Describe what happened and what action is needed."></textarea>
+            </label>
+
+          </div>
+
+          <p class="draft-message" id="draftStatus" aria-live="polite">
+            Unfinished entries are saved automatically in this tab.
+          </p>
+
+          <div class="form-actions">
+            <button type="reset" class="button button-quiet" id="clearDraft">
+              Clear form
+            </button>
+
+            <button type="submit" class="button button-primary">
+              Save observation →
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="side-column">
+
+        <section class="panel quick-panel">
+          <p class="eyebrow">QUICK ACTIONS</p>
+          <h2>Field tools</h2>
+
+          <button class="quick-action" type="button" id="refreshData">
+            <span class="quick-icon">↻</span>
+            <span>
+              <strong>Refresh insights</strong>
+              <small>Analyse saved observations</small>
+            </span>
+            <span class="quick-arrow">→</span>
+          </button>
+
+          <button class="quick-action" type="button" id="generateData">
+            <span class="quick-icon">＋</span>
+            <span>
+              <strong>Generate test data</strong>
+              <small>Create 7,700 sample records</small>
+            </span>
+            <span class="quick-arrow">→</span>
+          </button>
+
+          <button class="quick-action" type="button" id="exportChart">
+            <span class="quick-icon">↓</span>
+            <span>
+              <strong>Export chart</strong>
+              <small>Download chart as PNG</small>
+            </span>
+            <span class="quick-arrow">→</span>
+          </button>
+        </section>
+
+        <section class="panel location-panel">
+          <p class="eyebrow">FIELD STATUS</p>
+          <h2>Connection & storage</h2>
+
+          <div class="status-row">
+            <span>Network</span>
+            <strong id="networkText">Checking...</strong>
+          </div>
+
+          <div class="status-row">
+            <span>Local database</span>
+            <strong id="databaseText">Initialising...</strong>
+          </div>
+
+          <div class="status-row">
+            <span>App availability</span>
+            <strong id="appStatus">Checking...</strong>
+          </div>
+
+          <div class="status-row">
+            <span>Saved this session</span>
+            <strong id="sessionStatus">0 entries</strong>
+          </div>
+        </section>
+
+      </aside>
+    </section>
+
+    <section class="panel records-panel" id="records">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">YOUR OBSERVATIONS</p>
+          <h2>Recent field records</h2>
+          <p class="muted">Entries stored on this device.</p>
+        </div>
+
+        <label class="filter-field">
+          <span class="sr-only">Filter by category</span>
+          <select id="categoryFilter">
+            <option value="all">All categories</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Grains">Grains</option>
+            <option value="Dairy">Dairy</option>
+            <option value="Prepared food">Prepared food</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="recordsList" class="records-list">
+        <div class="empty-state">
+          <span class="empty-icon">⌁</span>
+          <strong>No observations yet</strong>
+          <p>Your saved entries will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel insights-panel" id="insights">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">DATA & ANALYSIS</p>
+          <h2>Food waste trends</h2>
+          <p class="muted">
+            Rolling statistics using a five-entry window.
+          </p>
+        </div>
+        <span class="chart-tag">LIVE ANALYSIS</span>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="analysisCanvas"
+          aria-label="Food waste line chart over time">
+          Your browser does not support Canvas.
+        </canvas>
+      </div>
+
+      <div class="chart-legend">
+        <span><i class="legend-dot"></i> Waste quantity</span>
+        <span><i class="legend-dot legend-highlight"></i> Moving average</span>
+      </div>
+
+      <div class="analysis-footer">
+        <div>
+          <small>WORKER STATUS</small>
+          <strong id="workerStatus">Waiting for records</strong>
+        </div>
+        <div>
+          <small>ANALYSIS TIME</small>
+          <strong id="analysisTime">—</strong>
+        </div>
+      </div>
+
+      <div class="progress-area" id="progressArea" hidden>
+        <div class="progress-label">
+          <span id="progressText">Analysing records...</span>
+          <span id="progressPercent">0%</span>
+        </div>
+
+        <progress id="analysisProgress" value="0" max="100"></progress>
+
+        <button type="button" class="button button-quiet" id="cancelAnalysis">
+          Cancel analysis
+        </button>
+      </div>
+
+      <div class="analysis-controls">
+        <label class="toggle-label">
+          <input type="checkbox" id="mainThreadToggle">
+          <span>Run on main thread (comparison)</span>
+        </label>
+
+        <button type="button" class="button button-outline" id="runAnalysis">
+          Run analysis
+        </button>
+      </div>
+
+      <p id="analysisResult" class="muted" aria-live="polite">
+        Analysis results will appear here.
+      </p>
+    </section>
+
+    <section class="panel settings-panel" id="settings">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">PERSONALISE YOUR WORKSPACE</p>
+          <h2>Field settings</h2>
+          <p class="muted">
+            Preferences are stored locally on this device.
+          </p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+
+        <label class="field">
+          <span>Your name</span>
+          <input type="text" id="settingName" value="Khushi">
+        </label>
+
+        <label class="field">
+          <span>Default food category</span>
+          <select id="settingCategory">
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Grains">Grains</option>
+            <option value="Dairy">Dairy</option>
+            <option value="Prepared food">Prepared food</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Chart palette</span>
+          <select id="settingPalette">
+            <option value="forest">Forest</option>
+            <option value="ocean">Ocean</option>
+            <option value="sunset">Sunset</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Rolling window size</span>
+          <input type="number" id="settingWindow"
+            min="2" max="20" value="5">
+        </label>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="button button-quiet" id="resetSettings">
+          Reset settings
+        </button>
+
+        <button type="button" class="button button-primary" id="saveSettings">
+          Save preferences
+        </button>
+      </div>
+
+      <p id="settingsStatus" class="draft-message" aria-live="polite"></p>
+    </section>
+
+    <footer class="footer">
+      <span>saveori<span class="footer-dot">.</span></span>
+      <span>Thoughtful food operations, one observation at a time.</span>
+      <span>FIELD COMPANION · R277</span>
+    </footer>
+
+  </main>
+</body>
+</html>
