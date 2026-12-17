@@ -37,12 +37,38 @@ const navigation = [
   { name: "Reports", icon: ChartNoAxesCombined },
 ];
 
-const invoiceData = [
+const initialInvoices = [
   { id: "INV-104", customer: "Aarav Enterprises", date: "02 Nov 2026", amount: "₹24,500", status: "Paid" },
   { id: "INV-103", customer: "Mehta Solutions", date: "01 Nov 2026", amount: "₹18,200", status: "Pending" },
   { id: "INV-102", customer: "Urban Retail Co.", date: "30 Oct 2026", amount: "₹42,800", status: "Overdue" },
   { id: "INV-101", customer: "Nova Technologies", date: "29 Oct 2026", amount: "₹12,600", status: "Paid" },
 ];
+
+function formatRupees(value) {
+  return `₹${Number(value).toLocaleString("en-IN")}`;
+}
+
+function formatDate(date) {
+  return date.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+function nextInvoiceId(invoices) {
+  const highest = invoices.reduce((max, invoice) => {
+    const number = Number(invoice.id.replace("INV-", ""));
+    return Number.isNaN(number) ? max : Math.max(max, number);
+  }, 100);
+  return `INV-${highest + 1}`;
+}
+
+function matchesSearch(values, search) {
+  const query = search.trim().toLowerCase();
+  if (!query) return true;
+  return values.some((value) => String(value).toLowerCase().includes(query));
+}
 
 const chartData = [
   { month: "May", height: 42 },
@@ -276,28 +302,47 @@ function RevenueChart() {
   );
 }
 
-function InvoiceTable({ filter, setFilter }) {
+function InvoiceTable({
+  invoices,
+  search,
+  filter,
+  setFilter,
+  title = "Recent invoices",
+  limit,
+  onViewAll,
+}) {
   const filters = ["All", "Paid", "Pending", "Overdue"];
 
-  const filteredInvoices =
-    filter === "All"
-      ? invoiceData
-      : invoiceData.filter((invoice) => invoice.status === filter);
+  const filteredInvoices = invoices.filter(
+    (invoice) =>
+      (filter === "All" || invoice.status === filter) &&
+      matchesSearch(
+        [invoice.id, invoice.customer, invoice.date, invoice.amount, invoice.status],
+        search,
+      ),
+  );
+  const visibleInvoices = limit
+    ? filteredInvoices.slice(0, limit)
+    : filteredInvoices;
 
   return (
     <section className="rounded-xl border border-[#E9E3DA] bg-white p-5 sm:p-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="font-semibold text-[#30261E]">Recent invoices</h3>
+          <h3 className="font-semibold text-[#30261E]">{title}</h3>
           <p className="mt-1 text-xs text-[#A39A90]">
             Keep track of your latest billing activity
           </p>
         </div>
 
-        <button className="text-sm font-medium text-[#8B6C48]
-          hover:text-[#30261E] hover:underline">
-          View all →
-        </button>
+        {onViewAll && (
+          <button
+            onClick={onViewAll}
+            className="text-sm font-medium text-[#8B6C48]
+            hover:text-[#30261E] hover:underline">
+            View all →
+          </button>
+        )}
       </div>
 
       <div className="mb-4 flex flex-wrap gap-2">
@@ -331,7 +376,7 @@ function InvoiceTable({ filter, setFilter }) {
           </thead>
 
           <tbody>
-            {filteredInvoices.map((invoice) => (
+            {visibleInvoices.map((invoice) => (
               <tr key={invoice.id}
                 className="border-b border-[#F4F0EA] last:border-0
                 hover:bg-[#FBF9F6]">
@@ -378,11 +423,76 @@ function InvoiceTable({ filter, setFilter }) {
         </table>
       </div>
 
-      {filteredInvoices.length === 0 && (
+      {visibleInvoices.length === 0 && (
         <p className="py-8 text-center text-sm text-[#9A9085]">
-          No invoices found.
+          {search.trim()
+            ? `No invoices match "${search.trim()}".`
+            : "No invoices found."}
         </p>
       )}
+    </section>
+  );
+}
+
+function CustomersView({ invoices, search }) {
+  const customers = Object.values(
+    invoices.reduce((all, invoice) => {
+      const amount = Number(invoice.amount.replace(/[^0-9]/g, ""));
+      const entry = all[invoice.customer] ?? {
+        name: invoice.customer,
+        invoices: 0,
+        total: 0,
+      };
+      entry.invoices += 1;
+      entry.total += amount;
+      all[invoice.customer] = entry;
+      return all;
+    }, {}),
+  ).filter((customer) => matchesSearch([customer.name], search));
+
+  return (
+    <section className="rounded-xl border border-[#E9E3DA] bg-white p-5 sm:p-6">
+      <h3 className="font-semibold text-[#30261E]">Customers</h3>
+      <p className="mt-1 text-xs text-[#A39A90]">
+        Everyone you have billed so far
+      </p>
+
+      <ul className="mt-5 divide-y divide-[#F4F0EA]">
+        {customers.map((customer) => (
+          <li key={customer.name}
+            className="flex items-center justify-between py-4">
+            <div>
+              <p className="text-sm font-medium text-[#4C4135]">
+                {customer.name}
+              </p>
+              <p className="text-xs text-[#9A9085]">
+                {customer.invoices} invoice{customer.invoices === 1 ? "" : "s"}
+              </p>
+            </div>
+            <span className="text-sm font-medium text-[#4C4135]">
+              {formatRupees(customer.total)}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      {customers.length === 0 && (
+        <p className="py-8 text-center text-sm text-[#9A9085]">
+          No customers found.
+        </p>
+      )}
+    </section>
+  );
+}
+
+function PlaceholderView({ name }) {
+  return (
+    <section className="rounded-xl border border-dashed border-[#D8C7AE]
+      bg-white p-10 text-center">
+      <h3 className="font-semibold text-[#30261E]">{name}</h3>
+      <p className="mt-2 text-sm text-[#81786E]">
+        This section is coming soon.
+      </p>
     </section>
   );
 }
@@ -393,13 +503,22 @@ function App() {
   const [filter, setFilter] = useState("All");
   const [search, setSearch] = useState("");
   const [modal, setModal] = useState("");
+  const [invoices, setInvoices] = useState(initialInvoices);
   const [invoiceName, setInvoiceName] = useState("");
   const [invoiceAmount, setInvoiceAmount] = useState("");
   const [message, setMessage] = useState("");
 
   function createInvoice(event) {
     event.preventDefault();
-    setMessage(`Draft created for ${invoiceName} — ₹${invoiceAmount}`);
+    const invoice = {
+      id: nextInvoiceId(invoices),
+      customer: invoiceName.trim(),
+      date: formatDate(new Date()),
+      amount: formatRupees(invoiceAmount),
+      status: "Pending",
+    };
+    setInvoices([invoice, ...invoices]);
+    setMessage(`${invoice.id} created for ${invoice.customer} — ${invoice.amount}`);
     setModal("");
     setInvoiceName("");
     setInvoiceAmount("");
@@ -479,7 +598,7 @@ function App() {
 
                 <h1 className="mt-2 text-2xl font-semibold tracking-tight
                   text-[#30261E] sm:text-[30px]">
-                  Business overview
+                  {active === "Dashboard" ? "Business overview" : active}
                 </h1>
               </div>
 
@@ -493,6 +612,28 @@ function App() {
               </button>
             </div>
 
+            {active === "Invoices" && (
+              <InvoiceTable
+                invoices={invoices}
+                search={search}
+                filter={filter}
+                setFilter={setFilter}
+                title="All invoices"
+              />
+            )}
+
+            {active === "Customers" && (
+              <CustomersView invoices={invoices} search={search} />
+            )}
+
+            {active === "Reports" && <RevenueChart />}
+
+            {(active === "Products" || active === "Expenses") && (
+              <PlaceholderView name={active} />
+            )}
+
+            {active === "Dashboard" && (
+            <>
             {/* Statistics */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2
               xl:grid-cols-4">
@@ -506,7 +647,7 @@ function App() {
 
               <StatCard
                 title="Invoices created"
-                amount="120"
+                amount={String(120 + invoices.length - initialInvoices.length)}
                 change="+8"
                 note="this month"
                 icon={FileText}
@@ -592,7 +733,14 @@ function App() {
             {/* Invoices and Plugin */}
             <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
               <div className="xl:col-span-2">
-                <InvoiceTable filter={filter} setFilter={setFilter} />
+                <InvoiceTable
+                  invoices={invoices}
+                  limit={5}
+                  search={search}
+                  filter={filter}
+                  setFilter={setFilter}
+                  onViewAll={() => setActive("Invoices")}
+                />
               </div>
 
               <section className="flex flex-col rounded-xl bg-[#EAE1D3]
@@ -645,6 +793,8 @@ function App() {
             </div>
 
             <InvoiceMediaSection />
+            </>
+            )}
 
             <footer className="flex flex-wrap justify-between gap-3
               border-t border-[#E9E3DA] py-4 text-xs text-[#A39A90]">
