@@ -24,24 +24,45 @@ import {
   Wallet,
   Bot,
   Sparkles,
+  Trash2,
+  CalendarClock,
+  Truck,
+  Leaf,
 } from "lucide-react";
 
 import InvoiceMediaSection from "./InvoiceMediaSection.jsx";
 
 const navigation = [
   { name: "Dashboard", icon: LayoutDashboard },
+  { name: "Inventory", icon: Package },
+  { name: "Food waste", icon: Trash2 },
+  { name: "Suppliers", icon: Truck },
   { name: "Invoices", icon: FileText },
   { name: "Customers", icon: Users },
-  { name: "Products", icon: Package },
   { name: "Expenses", icon: Receipt },
   { name: "Reports", icon: ChartNoAxesCombined },
 ];
 
+const expiringItems = [
+  { item: "Paneer", category: "Dairy", quantity: "6 kg", expires: "Today", value: "₹2,160", days: 0 },
+  { item: "Fresh coriander", category: "Produce", quantity: "2 kg", expires: "Tomorrow", value: "₹240", days: 1 },
+  { item: "Curd", category: "Dairy", quantity: "10 kg", expires: "In 2 days", value: "₹700", days: 2 },
+  { item: "Tomatoes", category: "Produce", quantity: "18 kg", expires: "In 3 days", value: "₹720", days: 3 },
+  { item: "Chicken (cleaned)", category: "Meat", quantity: "8 kg", expires: "In 4 days", value: "₹1,920", days: 4 },
+];
+
+const wasteByCategory = [
+  { category: "Produce", kg: 34, width: "w-[85%]" },
+  { category: "Cooked food", kg: 22, width: "w-[55%]" },
+  { category: "Dairy", kg: 12, width: "w-[30%]" },
+  { category: "Bakery", kg: 8, width: "w-[20%]" },
+];
+
 const invoiceData = [
-  { id: "INV-104", customer: "Aarav Enterprises", date: "02 Nov 2026", amount: "₹24,500", status: "Paid" },
-  { id: "INV-103", customer: "Mehta Solutions", date: "01 Nov 2026", amount: "₹18,200", status: "Pending" },
-  { id: "INV-102", customer: "Urban Retail Co.", date: "30 Oct 2026", amount: "₹42,800", status: "Overdue" },
-  { id: "INV-101", customer: "Nova Technologies", date: "29 Oct 2026", amount: "₹12,600", status: "Paid" },
+  { id: "INV-104", customer: "Aarav Caterers", date: "02 Nov 2026", amount: "₹24,500", status: "Paid" },
+  { id: "INV-103", customer: "Mehta Banquets", date: "01 Nov 2026", amount: "₹18,200", status: "Pending" },
+  { id: "INV-102", customer: "Urban Tiffin Co.", date: "30 Oct 2026", amount: "₹42,800", status: "Overdue" },
+  { id: "INV-101", customer: "Nova Café", date: "29 Oct 2026", amount: "₹12,600", status: "Paid" },
 ];
 
 const chartData = [
@@ -73,13 +94,13 @@ function Sidebar({ active, setActive, mobileOpen, setMobileOpen }) {
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center
               rounded-xl bg-[#B89A70] text-[#30261E]">
-              <IndianRupee size={21} strokeWidth={2.5} />
+              <Leaf size={21} strokeWidth={2.5} />
             </div>
 
             <div>
               <h1 className="text-xl font-bold tracking-tight">saveori</h1>
               <p className="text-[10px] tracking-[2px] text-[#BDB1A4]">
-                BUSINESS FINANCE
+                FOOD MANAGEMENT
               </p>
             </div>
           </div>
@@ -146,7 +167,7 @@ function Sidebar({ active, setActive, mobileOpen, setMobileOpen }) {
             </div>
 
             <p className="text-xs leading-5 text-[#C6B9AC]">
-              Understand your numbers and make better business decisions.
+              Spot food before it expires and see what waste costs you.
             </p>
           </div>
 
@@ -173,7 +194,7 @@ function Sidebar({ active, setActive, mobileOpen, setMobileOpen }) {
 
             <div>
               <p className="text-sm font-medium">Saveori Admin</p>
-              <p className="text-xs text-[#A99B8C]">Business Owner</p>
+              <p className="text-xs text-[#A99B8C]">Kitchen Manager</p>
             </div>
 
             <ChevronDown size={16} className="ml-auto text-[#A99B8C]" />
@@ -184,7 +205,9 @@ function Sidebar({ active, setActive, mobileOpen, setMobileOpen }) {
   );
 }
 
-function StatCard({ title, amount, change, icon: Icon, note, down }) {
+function StatCard({ title, amount, change, icon: Icon, note, down, goodWhenDown }) {
+  const good = goodWhenDown ? down : !down;
+
   return (
     <div className="rounded-xl border border-[#E9E3DA] bg-white p-5
       transition duration-200 hover:-translate-y-0.5 hover:border-[#D8C7AE]
@@ -204,7 +227,7 @@ function StatCard({ title, amount, change, icon: Icon, note, down }) {
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <span className={`flex items-center gap-1 text-xs font-medium
-          ${down ? "text-red-600" : "text-emerald-700"}`}>
+          ${good ? "text-emerald-700" : "text-red-600"}`}>
           {down ? <ArrowDownRight size={14} /> : <ArrowUpRight size={14} />}
           {change}
         </span>
@@ -271,6 +294,107 @@ function RevenueChart() {
             </div>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+function ExpiringTable() {
+  return (
+    <section className="rounded-xl border border-[#E9E3DA] bg-white p-5 sm:p-6">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 className="font-semibold text-[#30261E]">Expiring soon</h3>
+          <p className="mt-1 text-xs text-[#A39A90]">
+            Use or sell these items first to cut waste
+          </p>
+        </div>
+
+        <button className="text-sm font-medium text-[#8B6C48]
+          hover:text-[#30261E] hover:underline">
+          Open inventory →
+        </button>
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[560px] text-left">
+          <thead>
+            <tr className="border-y border-[#F0ECE6] text-xs text-[#9A9085]">
+              <th className="py-3 pl-2 font-medium">Item</th>
+              <th className="py-3 font-medium">Category</th>
+              <th className="py-3 font-medium">Quantity</th>
+              <th className="py-3 font-medium">Stock value</th>
+              <th className="py-3 pr-2 font-medium">Expires</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {expiringItems.map((row) => (
+              <tr key={row.item}
+                className="border-b border-[#F4F0EA] last:border-0
+                hover:bg-[#FBF9F6]">
+                <td className="py-4 pl-2 text-sm font-medium text-[#4C4135]">
+                  {row.item}
+                </td>
+                <td className="py-4 text-sm text-[#6F655A]">{row.category}</td>
+                <td className="py-4 text-sm text-[#6F655A]">{row.quantity}</td>
+                <td className="py-4 text-sm font-medium text-[#4C4135]">
+                  {row.value}
+                </td>
+                <td className="py-4 pr-2">
+                  <span className={`rounded-full px-2.5 py-1 text-xs
+                    ${
+                      row.days <= 1
+                        ? "bg-[#F9E9E5] text-[#A85A4A]"
+                        : row.days <= 2
+                        ? "bg-[#FBF1DB] text-[#98722D]"
+                        : "bg-[#EAF4EC] text-[#477A50]"
+                    }`}>
+                    {row.expires}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function WasteSummary() {
+  const total = wasteByCategory.reduce((sum, row) => sum + row.kg, 0);
+
+  return (
+    <section className="rounded-xl border border-[#E9E3DA] bg-white p-5 sm:p-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h3 className="font-semibold">Food waste by category</h3>
+          <p className="mt-1 text-xs text-[#A39A90]">October 2026</p>
+        </div>
+
+        <div className="rounded-lg bg-[#F5F0E8] p-2.5 text-[#846A49]">
+          <Trash2 size={18} />
+        </div>
+      </div>
+
+      <div className="mt-7 space-y-5">
+        {wasteByCategory.map((row) => (
+          <div key={row.category}>
+            <div className="mb-2 flex justify-between text-sm">
+              <span className="text-[#81786E]">{row.category}</span>
+              <span className="font-medium">{row.kg} kg</span>
+            </div>
+            <div className="h-2 rounded-full bg-[#F0ECE6]">
+              <div className={`h-2 ${row.width} rounded-full bg-[#9C7B53]`} />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-7 rounded-lg bg-[#F7F3EC] p-4">
+        <p className="text-xs text-[#81786E]">Total wasted · estimated cost</p>
+        <h3 className="mt-1 text-2xl font-semibold">{total} kg · ₹9,850</h3>
       </div>
     </section>
   );
@@ -396,6 +520,12 @@ function App() {
   const [invoiceName, setInvoiceName] = useState("");
   const [invoiceAmount, setInvoiceAmount] = useState("");
   const [message, setMessage] = useState("");
+  const today = new Date().toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 
   function createInvoice(event) {
     event.preventDefault();
@@ -432,7 +562,7 @@ function App() {
               <div>
                 <h2 className="text-lg font-semibold">{active}</h2>
                 <p className="hidden text-xs text-[#9A9085] sm:block">
-                  Welcome back. Here's your business at a glance.
+                  Welcome back. Here's your kitchen and finances at a glance.
                 </p>
               </div>
             </div>
@@ -473,13 +603,13 @@ function App() {
             {/* Page Heading */}
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-medium text-[#9A9085]">
-                  MONDAY, 2 NOVEMBER 2026
+                <p className="text-xs font-medium uppercase text-[#9A9085]">
+                  {today}
                 </p>
 
                 <h1 className="mt-2 text-2xl font-semibold tracking-tight
                   text-[#30261E] sm:text-[30px]">
-                  Business overview
+                  Kitchen overview
                 </h1>
               </div>
 
@@ -495,7 +625,7 @@ function App() {
 
             {/* Statistics */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2
-              xl:grid-cols-4">
+              lg:grid-cols-3 xl:grid-cols-5">
               <StatCard
                 title="Total revenue"
                 amount="₹2,50,000"
@@ -505,11 +635,22 @@ function App() {
               />
 
               <StatCard
-                title="Invoices created"
-                amount="120"
-                change="+8"
-                note="this month"
-                icon={FileText}
+                title="Food waste"
+                amount="76 kg"
+                change="-9.2%"
+                note="vs last month"
+                icon={Trash2}
+                down
+                goodWhenDown
+              />
+
+              <StatCard
+                title="Expiring this week"
+                amount="12 items"
+                change="+3"
+                note="vs last week"
+                icon={CalendarClock}
+                goodWhenDown
               />
 
               <StatCard
@@ -518,6 +659,8 @@ function App() {
                 change="-4.3%"
                 note="vs last month"
                 icon={Clock}
+                down
+                goodWhenDown
               />
 
               <StatCard
@@ -529,7 +672,16 @@ function App() {
               />
             </div>
 
-            {/* Analytics */}
+            {/* Food inventory and waste */}
+            <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
+              <div className="xl:col-span-2">
+                <ExpiringTable />
+              </div>
+
+              <WasteSummary />
+            </div>
+
+            {/* Finance analytics */}
             <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
               <div className="xl:col-span-2">
                 <RevenueChart />
@@ -611,8 +763,8 @@ function App() {
                 </div>
 
                 <p className="mt-5 text-sm leading-6 text-[#6F5D49]">
-                  Need a clearer picture of your business? Ask about your
-                  revenue, pending payments or expenses.
+                  Ask about expiring stock, food waste, revenue or pending
+                  payments.
                 </p>
 
                 <div className="mt-5 space-y-2">
@@ -621,7 +773,7 @@ function App() {
                     className="w-full rounded-lg border border-[#D5C1A5]
                     bg-white/60 px-3 py-2.5 text-left text-xs
                     text-[#59432D] hover:bg-white">
-                    "How much payment is pending?"
+                    "What should we use up this week?"
                   </button>
 
                   <button
@@ -648,8 +800,8 @@ function App() {
 
             <footer className="flex flex-wrap justify-between gap-3
               border-t border-[#E9E3DA] py-4 text-xs text-[#A39A90]">
-              <p>© 2026 Saveori. Business finance, made simpler.</p>
-              <p>Designed for Indian businesses</p>
+              <p>© 2026 Saveori. Food management with finance built in.</p>
+              <p>Designed for Indian food businesses</p>
             </footer>
           </div>
         </main>
@@ -717,8 +869,9 @@ function App() {
             ) : (
               <div>
                 <p className="text-sm leading-6 text-[#6F655A]">
-                  Your AI assistant will help you understand your business
-                  finances. Connect an AI service to enable live answers.
+                  Your AI assistant will help you understand your stock, food
+                  waste and finances. Connect an AI service to enable live
+                  answers.
                 </p>
 
                 <button
