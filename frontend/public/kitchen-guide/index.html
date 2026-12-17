@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en-IN" class="motion-safe:scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Saveori kitchen guide: what to use first today, a fridge check video and a printable sign-off sheet.">
+  <title>Kitchen guide | Saveori</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="min-w-[320px] bg-oat font-sans text-ink antialiased selection:bg-wheat selection:text-bark dark:bg-[#1c1714] dark:text-[#f3ece2] contrast-more:bg-white contrast-more:text-black dark:contrast-more:bg-black dark:contrast-more:text-white print:bg-white print:text-black print:text-[10.5pt]">
+
+  <!-- Keyboard users land here first: one Tab jumps straight past the header -->
+  <a href="#use-first" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-bark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Skip to Use first today</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="sticky top-0 z-20 bg-bark text-white shadow-md short-landscape:static print:static print:bg-white print:text-black print:shadow-none">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
+      <a href="/" class="flex items-center gap-3 rounded-lg focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-wheat print:after:content-none">
+        <span aria-hidden="true" class="flex size-10 items-center justify-center rounded-xl bg-sand text-lg font-black text-bark print:border print:border-black">s</span>
+        <span>
+          <span class="block text-xl font-bold tracking-tight">saveori</span>
+          <span class="block text-[10px] tracking-[2px] text-[#bdb1a4] print:text-black">FOOD MANAGEMENT · KITCHEN GUIDE</span>
+        </span>
+      </a>
+
+      <nav aria-label="On this page" class="max-sm:hidden short-landscape:hidden print:hidden">
+        <ul class="flex flex-wrap gap-1 text-sm">
+          <li><a href="#use-first" class="block rounded-lg px-3 py-2 text-[#d5c9bd] hover:bg-bark-soft hover:text-white focus-visible:outline-3 focus-visible:outline-wheat">Use first</a></li>
+          <li><a href="#fridge-check" class="block rounded-lg px-3 py-2 text-[#d5c9bd] hover:bg-bark-soft hover:text-white focus-visible:outline-3 focus-visible:outline-wheat">Fridge check video</a></li>
+          <li><a href="#shift-sheet" class="block rounded-lg px-3 py-2 text-[#d5c9bd] hover:bg-bark-soft hover:text-white focus-visible:outline-3 focus-visible:outline-wheat">Shift sheet</a></li>
+        </ul>
+      </nav>
+
+      <div class="ml-auto flex items-center gap-2 print:hidden">
+        <button type="button" popovertarget="safety-rules" class="rounded-lg border border-white/30 px-3 py-2 text-sm hover:bg-bark-soft focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-wheat pointer-coarse:min-h-12">Safety rules</button>
+        <a href="/" class="rounded-lg bg-sand px-3 py-2 text-sm font-semibold text-bark hover:bg-wheat focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-wheat pointer-coarse:flex pointer-coarse:min-h-12 pointer-coarse:items-center">Back to dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Popover: opens with the Safety rules button, no JavaScript needed -->
+  <div id="safety-rules" popover class="m-auto w-[min(32rem,calc(100%-2rem))] rounded-2xl border border-bark/20 bg-white p-6 text-ink shadow-2xl backdrop:bg-bark/60 dark:bg-[#26201b] dark:text-[#f3ece2] contrast-more:border-4 contrast-more:border-black">
+    <h2 class="text-lg font-bold">Walk-in fridge safety rules</h2>
+    <ul class="mt-3 list-disc space-y-2 pl-5 text-sm marker:text-sand">
+      <li>Keep the fridge at 5 °C or colder. Check the door thermometer at the start of every shift.</li>
+      <li>Raw meat always goes on the bottom shelf, below cooked and ready-to-eat food.</li>
+      <li>Label every container with the date it was cooked or opened.</li>
+      <li>Never serve food that is past its use-by date. Log it as waste instead.</li>
+    </ul>
+    <button type="button" popovertarget="safety-rules" popovertargetaction="hide" class="mt-5 rounded-lg bg-bark px-4 py-2 text-sm font-semibold text-white hover:bg-bark-soft focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700 pointer-coarse:min-h-12">Close</button>
+  </div>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:py-10 print:max-w-none print:p-0">
+
+    <div class="print:hidden">
+      <p class="text-xs font-semibold tracking-[2px] text-[#8a7660] dark:text-wheat contrast-more:text-current">THURSDAY 17 DECEMBER 2026 · MORNING SHIFT</p>
+      <h1 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Kitchen guide</h1>
+      <p class="mt-2 max-w-2xl text-[#5c5146] dark:text-[#c9bba9] contrast-more:text-current">What to cook, move or donate before it goes to waste. This page has no JavaScript, so it also works on the old tablet by the walk-in fridge.</p>
+    </div>
+
+    <!-- STEP 1 of the flow (challenge C1): who is reading? This choice changes what the rest of the page shows. -->
+    <fieldset class="rounded-2xl border border-[#e4ddd2] bg-white p-4 dark:border-[#4a3f35] dark:bg-[#26201b] contrast-more:border-2 contrast-more:border-current print:hidden">
+      <legend class="px-2 text-sm font-semibold">Step 1 · Who is on shift?</legend>
+      <div class="flex flex-wrap gap-2">
+        <label class="cursor-pointer rounded-full border border-[#d8cfc2] px-4 py-2 text-sm hover:border-bark has-[:checked]:border-bark has-[:checked]:bg-bark has-[:checked]:text-white has-[:checked]:before:content-['✓_'] has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-700 dark:border-[#5a4d41] dark:has-[:checked]:bg-wheat dark:has-[:checked]:text-bark pointer-coarse:px-5 pointer-coarse:py-3">
+          <input type="radio" name="role" id="role-chef" class="sr-only" checked> Chef or cook
+        </label>
+        <label class="cursor-pointer rounded-full border border-[#d8cfc2] px-4 py-2 text-sm hover:border-bark has-[:checked]:border-bark has-[:checked]:bg-bark has-[:checked]:text-white has-[:checked]:before:content-['✓_'] has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-700 dark:border-[#5a4d41] dark:has-[:checked]:bg-wheat dark:has-[:checked]:text-bark pointer-coarse:px-5 pointer-coarse:py-3">
+          <input type="radio" name="role" id="role-manager" class="sr-only"> Store manager
+        </label>
+      </div>
+      <p class="mt-2 text-xs text-[#6b5f52] dark:text-[#c9bba9] contrast-more:text-current">
+        <span class="manager:hidden">Showing the cooking view: what to use first, then ideas for today's special.</span>
+        <span class="hidden manager:inline">Showing the manager view: money at risk and donations first, then the full list.</span>
+      </p>
+    </fieldset>
+
+    <!-- Manager-only: money at risk and donations come first for the person who orders stock -->
+    <section aria-labelledby="risk-title" class="hidden rounded-2xl border border-[#e4ddd2] bg-white p-5 manager:block dark:border-[#4a3f35] dark:bg-[#26201b] contrast-more:border-2 contrast-more:border-current print:hidden">
+      <h2 id="risk-title" class="text-lg font-bold">Money at risk today</h2>
+      <dl class="mt-3 grid gap-3 sm:grid-cols-3">
+        <div class="rounded-xl bg-red-50 p-4 dark:bg-red-950/50 contrast-more:border-2 contrast-more:border-current contrast-more:bg-transparent">
+          <dt class="text-sm">Must be used today or tomorrow</dt>
+          <dd class="text-2xl font-bold text-red-800 dark:text-red-300 contrast-more:text-current">₹3,070</dd>
+        </div>
+        <div class="rounded-xl bg-[#f3efe8] p-4 dark:bg-[#332a23] contrast-more:border-2 contrast-more:border-current contrast-more:bg-transparent">
+          <dt class="text-sm">Already lost (past use-by)</dt>
+          <dd class="text-2xl font-bold">₹480</dd>
+        </div>
+        <div class="rounded-xl bg-[#f3efe8] p-4 dark:bg-[#332a23] contrast-more:border-2 contrast-more:border-current contrast-more:bg-transparent">
+          <dt class="text-sm">Items on the list</dt>
+          <dd class="text-2xl font-bold">8</dd>
+        </div>
+      </dl>
+      <h3 class="mt-5 font-semibold">Food bank pickups booked for today</h3>
+      <!-- Deliberately empty: CSS writes the warning with :empty and ::after -->
+      <ul class="mt-2 rounded-xl border-2 border-dashed border-amber-600 empty:p-4 empty:after:font-semibold empty:after:text-amber-800 empty:after:content-['No_pickup_is_booked_yet._Book_one_before_4_pm_so_the_bread_and_pav_can_be_donated_instead_of_binned.'] dark:empty:after:text-amber-300 contrast-more:empty:after:text-current"></ul>
+      <p class="mt-4 text-sm">Need it on paper? Press <kbd class="rounded border border-current px-1.5 font-mono text-xs">Ctrl</kbd> + <kbd class="rounded border border-current px-1.5 font-mono text-xs">P</kbd> for the A4 shift sheet.</p>
+    </section>
+
+    <!-- ===================== USE FIRST TODAY ===================== -->
+    <section id="use-first" aria-labelledby="use-first-title" class="flex scroll-mt-24 flex-col gap-4 rounded-2xl border border-[#e4ddd2] bg-white p-4 [counter-reset:todo] target:ring-4 target:ring-wheat sm:p-6 dark:border-[#4a3f35] dark:bg-[#26201b] contrast-more:border-2 contrast-more:border-current print:hidden">
+      <div>
+        <h2 id="use-first-title" class="text-xl font-bold">Use first today</h2>
+        <p class="text-sm text-[#6b5f52] dark:text-[#c9bba9] contrast-more:text-current">Most urgent at the top of each list. Tick an item once it is used, moved or logged.</p>
+      </div>
+
+      <!-- STEP 2 of the flow: pick a storage place. Only that list stays on screen. -->
+      <fieldset class="flex flex-wrap items-center gap-2">
+        <legend class="mb-2 text-sm font-semibold">Step 2 · Show stock from</legend>
+        <label class="cursor-pointer rounded-full border border-[#d8cfc2] px-3 py-1.5 text-sm hover:border-bark has-[:checked]:border-bark has-[:checked]:bg-bark has-[:checked]:text-white has-[:checked]:before:content-['✓_'] has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-700 dark:border-[#5a4d41] dark:has-[:checked]:bg-wheat dark:has-[:checked]:text-bark pointer-coarse:px-5 pointer-coarse:py-3"><input type="radio" name="store" id="store-all" class="sr-only" checked> Everywhere</label>
+        <label class="cursor-pointer rounded-full border border-[#d8cfc2] px-3 py-1.5 text-sm hover:border-bark has-[:checked]:border-bark has-[:checked]:bg-bark has-[:checked]:text-white has-[:checked]:before:content-['✓_'] has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-700 dark:border-[#5a4d41] dark:has-[:checked]:bg-wheat dark:has-[:checked]:text-bark pointer-coarse:px-5 pointer-coarse:py-3"><input type="radio" name="store" id="store-fridge" class="sr-only"> Walk-in fridge</label>
+        <label class="cursor-pointer rounded-full border border-[#d8cfc2] px-3 py-1.5 text-sm hover:border-bark has-[:checked]:border-bark has-[:checked]:bg-bark has-[:checked]:text-white has-[:checked]:before:content-['✓_'] has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-700 dark:border-[#5a4d41] dark:has-[:checked]:bg-wheat dark:has-[:checked]:text-bark pointer-coarse:px-5 pointer-coarse:py-3"><input type="radio" name="store" id="store-freezer" class="sr-only"> Freezer</label>
+        <label class="cursor-pointer rounded-full border border-[#d8cfc2] px-3 py-1.5 text-sm hover:border-bark has-[:checked]:border-bark has-[:checked]:bg-bark has-[:checked]:text-white has-[:checked]:before:content-['✓_'] has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-700 dark:border-[#5a4d41] dark:has-[:checked]:bg-wheat dark:has-[:checked]:text-bark pointer-coarse:px-5 pointer-coarse:py-3"><input type="radio" name="store" id="store-pantry" class="sr-only"> Dry store</label>
+      </fieldset>
+
+      <div class="grid gap-5 lg:grid-cols-2 short-landscape:grid-cols-2">
+
+        <!-- Walk-in fridge list -->
+        <div class="pick-freezer:hidden pick-pantry:hidden">
+          <h3 class="mb-2 font-semibold">Walk-in fridge</h3>
+          <ul class="space-y-3">
+
+            <!-- Urgent: expires today -->
+            <li class="group/card rounded-xl border border-red-300 bg-red-50 p-4 not-has-[:checked]:[counter-increment:todo] focus-within:ring-2 focus-within:ring-wheat hover:shadow-md motion-safe:transition motion-safe:hover:-translate-y-0.5 has-[:checked]:border-green-700 has-[:checked]:bg-green-50 has-[:checked]:opacity-70 motion-reduce:border-l-8 motion-reduce:border-red-700 dark:border-red-400/60 dark:bg-red-950/40 dark:has-[:checked]:bg-green-950/40 contrast-more:border-4 contrast-more:border-current contrast-more:bg-transparent retina:border-[1.5px]">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h4 class="font-semibold group-has-[:checked]/card:line-through">Paneer</h4>
+                <span data-urgency="today" class="inline-flex items-center gap-2 rounded-full bg-red-700 px-2.5 py-1 text-xs font-bold text-white group-has-[:checked]/card:hidden motion-reduce:uppercase motion-reduce:before:content-['⚠'] contrast-more:border-2 contrast-more:border-current contrast-more:bg-transparent contrast-more:text-current contrast-more:before:content-['⚠']">
+                  <span aria-hidden="true" class="relative flex size-2 motion-reduce:hidden contrast-more:hidden"><span class="absolute inline-flex size-full rounded-full bg-white opacity-75 motion-safe:animate-ping"></span><span class="relative inline-flex size-2 rounded-full bg-white"></span></span>
+                  Use today
+                </span>
+              </div>
+              <p class="mt-1 text-sm">6 kg · Dairy · ₹2,160 at risk</p>
+              <p class="mt-1 hidden text-sm italic text-[#6b5f52] group-hover/card:block group-focus-within/card:block no-hover:block dark:text-[#c9bba9] contrast-more:text-current">Idea: paneer tikka as today's special.</p>
+              <label class="mt-3 flex w-fit cursor-pointer items-center gap-2 text-sm pointer-coarse:min-h-12"><input type="checkbox" class="size-5 accent-green-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700 pointer-coarse:size-7"> Used or moved</label>
+            </li>
+
+            <!-- Error: already past use-by -->
+            <li class="group/card rounded-xl border-2 border-dashed border-red-800 bg-[repeating-linear-gradient(135deg,transparent_0_10px,rgb(185_28_28/0.07)_10px_20px)] p-4 not-has-[:checked]:[counter-increment:todo] focus-within:ring-2 focus-within:ring-wheat has-[:checked]:border-solid has-[:checked]:border-green-700 has-[:checked]:opacity-70 dark:border-red-400 contrast-more:border-4 contrast-more:border-current">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h4 class="font-semibold line-through decoration-red-700 decoration-2">Dal makhani (cooked yesterday)</h4>
+                <span data-urgency="expired" class="rounded-full border-2 border-red-800 px-2.5 py-0.5 text-xs font-bold text-red-800 before:content-['⛔_'] group-has-[:checked]/card:hidden dark:border-red-300 dark:text-red-300 contrast-more:border-current contrast-more:text-current">Past use-by</span>
+              </div>
+              <p class="mt-1 text-sm">4 kg · Cooked food · ₹480 lost</p>
+              <p class="mt-1 text-sm font-semibold text-red-800 before:content-['Do_not_serve._'] dark:text-red-300 contrast-more:text-current">Log it as waste in Saveori and bin it safely.</p>
+              <label class="mt-3 flex w-fit cursor-pointer items-center gap-2 text-sm pointer-coarse:min-h-12"><input type="checkbox" class="size-5 accent-green-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700 pointer-coarse:size-7"> Logged as waste</label>
+            </li>
+
+            <li class="group/card rounded-xl border border-amber-300 bg-amber-50 p-4 not-has-[:checked]:[counter-increment:todo] focus-within:ring-2 focus-within:ring-wheat hover:shadow-md motion-safe:transition motion-safe:hover:-translate-y-0.5 has-[:checked]:border-green-700 has-[:checked]:bg-green-50 has-[:checked]:opacity-70 dark:border-amber-400/50 dark:bg-amber-950/30 dark:has-[:checked]:bg-green-950/40 contrast-more:border-2 contrast-more:border-current contrast-more:bg-transparent">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h4 class="font-semibold group-has-[:checked]/card:line-through">Fresh coriander</h4>
+                <span class="rounded-full bg-amber-200 px-2.5 py-1 text-xs font-bold text-amber-900 group-has-[:checked]/card:hidden contrast-more:border-2 contrast-more:border-current contrast-more:bg-transparent contrast-more:text-current">Tomorrow</span>
+              </div>
+              <p class="mt-1 text-sm">2 kg · Produce · ₹240 at risk</p>
+              <p class="mt-1 hidden text-sm italic text-[#6b5f52] group-hover/card:block group-focus-within/card:block no-hover:block dark:text-[#c9bba9] contrast-more:text-current">Idea: green chutney for the tikka.</p>
+              <label class="mt-3 flex w-fit cursor-pointer items-center gap-2 text-sm pointer-coarse:min-h-12"><input type="checkbox" class="size-5 accent-green-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700 pointer-coarse:size-7"> Used or moved</label>
+            </li>
+
+            <li class="group/card rounded-xl border border-[#e4ddd2] p-4 not-has-[:checked]:[counter-increment:todo] focus-within:ring-2 focus-within:ring-wheat hover:shadow-md motion-safe:transition motion-safe:hover:-translate-y-0.5 has-[:checked]:border-green-700 has-[:checked]:bg-green-50 has-[:checked]:opacity-70 dark:border-[#4a3f35] dark:has-[:checked]:bg-green-950/40 contrast-more:border-2 contrast-more:border-current">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h4 class="font-semibold group-has-[:checked]/card:line-through">Curd</h4>
+                <span class="rounded-full bg-[#f3efe8] px-2.5 py-1 text-xs font-semibold group-has-[:checked]/card:hidden dark:bg-[#332a23] contrast-more:border-2 contrast-more:border-current">In 2 days</span>
+              </div>
+              <p class="mt-1 text-sm">10 kg · Dairy · ₹700</p>
+              <label class="mt-3 flex w-fit cursor-pointer items-center gap-2 text-sm pointer-coarse:min-h-12"><input type="checkbox" class="size-5 accent-green-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700 pointer-coarse:size-7"> Used or moved</label>
+            </li>
+
+            <li class="group/card rounded-xl border border-[#e4ddd2] p-4 not-has-[:checked]:[counter-increment:todo] focus-within:ring-2 focus-within:ring-wheat hover:shadow-md motion-safe:transition motion-safe:hover:-translate-y-0.5 has-[:checked]:border-green-700 has-[:checked]:bg-green-50 has-[:checked]:opacity-70 dark:border-[#4a3f35] dark:has-[:checked]:bg-green-950/40 contrast-more:border-2 contrast-more:border-current">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h4 class="font-semibold group-has-[:checked]/card:line-through">Tomatoes</h4>
+                <span class="rounded-full bg-[#f3efe8] px-2.5 py-1 text-xs font-semibold group-has-[:checked]/card:hidden dark:bg-[#332a23] contrast-more:border-2 contrast-more:border-current">In 3 days</span>
+              </div>
+              <p class="mt-1 text-sm">18 kg · Produce · ₹720</p>
+              <label class="mt-3 flex w-fit cursor-pointer items-center gap-2 text-sm pointer-coarse:min-h-12"><input type="checkbox" class="size-5 accent-green-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700 pointer-coarse:size-7"> Used or moved</label>
+            </li>
+
+            <li class="group/card rounded-xl border border-[#e4ddd2] p-4 not-has-[:checked]:[counter-increment:todo] focus-within:ring-2 focus-within:ring-wheat hover:shadow-md motion-safe:transition motion-safe:hover:-translate-y-0.5 has-[:checked]:border-green-700 has-[:checked]:bg-green-50 has-[:checked]:opacity-70 dark:border-[#4a3f35] dark:has-[:checked]:bg-green-950/40 contrast-more:border-2 contrast-more:border-current">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h4 class="font-semibold group-has-[:checked]/card:line-through">Chicken (cleaned)</h4>
+                <span class="rounded-full bg-[#f3efe8] px-2.5 py-1 text-xs font-semibold group-has-[:checked]/card:hidden dark:bg-[#332a23] contrast-more:border-2 contrast-more:border-current">In 4 days</span>
+              </div>
+              <p class="mt-1 text-sm">8 kg · Meat · ₹1,920 · bottom shelf only</p>
+              <label class="mt-3 flex w-fit cursor-pointer items-center gap-2 text-sm pointer-coarse:min-h-12"><input type="checkbox" class="size-5 accent-green-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700 pointer-coarse:size-7"> Used or moved</label>
+            </li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-5 pick-fridge:hidden">
+        <!-- Freezer list: nothing is expiring, so the list is empty and CSS explains why -->
+        <div class="pick-pantry:hidden">
+          <h3 class="mb-2 font-semibold">Freezer</h3>
+          <ul class="rounded-xl border-2 border-dashed border-green-700/60 empty:p-4 empty:after:block empty:after:text-sm empty:after:text-green-900 empty:after:content-['✓_Nothing_in_the_freezer_expires_this_week._Good_work._Check_the_walk-in_fridge_list_next.'] dark:empty:after:text-green-300 contrast-more:border-current contrast-more:empty:after:text-current"></ul>
+        </div>
+
+          <!-- Dry store list (sits in the same column on wide screens) -->
+          <div class="pick-freezer:hidden">
+            <h3 class="mb-2 font-semibold">Dry store</h3>
+            <ul class="space-y-3">
+              <li class="group/card rounded-xl border border-red-300 bg-red-50 p-4 not-has-[:checked]:[counter-increment:todo] focus-within:ring-2 focus-within:ring-wheat hover:shadow-md motion-safe:transition motion-safe:hover:-translate-y-0.5 has-[:checked]:border-green-700 has-[:checked]:bg-green-50 has-[:checked]:opacity-70 motion-reduce:border-l-8 motion-reduce:border-red-700 dark:border-red-400/60 dark:bg-red-950/40 dark:has-[:checked]:bg-green-950/40 contrast-more:border-4 contrast-more:border-current contrast-more:bg-transparent retina:border-[1.5px]">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <h4 class="font-semibold group-has-[:checked]/card:line-through">Pav buns</h4>
+                  <span data-urgency="today" class="inline-flex items-center gap-2 rounded-full bg-red-700 px-2.5 py-1 text-xs font-bold text-white group-has-[:checked]/card:hidden motion-reduce:uppercase motion-reduce:before:content-['⚠'] contrast-more:border-2 contrast-more:border-current contrast-more:bg-transparent contrast-more:text-current contrast-more:before:content-['⚠']">
+                    <span aria-hidden="true" class="relative flex size-2 motion-reduce:hidden contrast-more:hidden"><span class="absolute inline-flex size-full rounded-full bg-white opacity-75 motion-safe:animate-ping"></span><span class="relative inline-flex size-2 rounded-full bg-white"></span></span>
+                    Use today
+                  </span>
+                </div>
+                <p class="mt-1 text-sm">40 pieces · Bakery · ₹400 at risk</p>
+                <p class="mt-1 hidden text-sm italic text-[#6b5f52] group-hover/card:block group-focus-within/card:block no-hover:block dark:text-[#c9bba9] contrast-more:text-current">Idea: pav bhaji for staff lunch, or donate by 4 pm.</p>
+                <label class="mt-3 flex w-fit cursor-pointer items-center gap-2 text-sm pointer-coarse:min-h-12"><input type="checkbox" class="size-5 accent-green-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700 pointer-coarse:size-7"> Used or donated</label>
+              </li>
+              <li class="group/card rounded-xl border border-amber-300 bg-amber-50 p-4 not-has-[:checked]:[counter-increment:todo] focus-within:ring-2 focus-within:ring-wheat hover:shadow-md motion-safe:transition motion-safe:hover:-translate-y-0.5 has-[:checked]:border-green-700 has-[:checked]:bg-green-50 has-[:checked]:opacity-70 dark:border-amber-400/50 dark:bg-amber-950/30 dark:has-[:checked]:bg-green-950/40 contrast-more:border-2 contrast-more:border-current contrast-more:bg-transparent">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <h4 class="font-semibold group-has-[:checked]/card:line-through">Bread loaves</h4>
+                  <span class="rounded-full bg-amber-200 px-2.5 py-1 text-xs font-bold text-amber-900 group-has-[:checked]/card:hidden contrast-more:border-2 contrast-more:border-current contrast-more:bg-transparent contrast-more:text-current">Tomorrow</span>
+                </div>
+                <p class="mt-1 text-sm">6 loaves · Bakery · ₹270 at risk</p>
+                <p class="mt-1 hidden text-sm italic text-[#6b5f52] group-hover/card:block group-focus-within/card:block no-hover:block dark:text-[#c9bba9] contrast-more:text-current">Idea: bread pudding, or add to the food bank box.</p>
+                <label class="mt-3 flex w-fit cursor-pointer items-center gap-2 text-sm pointer-coarse:min-h-12"><input type="checkbox" class="size-5 accent-green-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700 pointer-coarse:size-7"> Used or donated</label>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live count of unticked items, made by a CSS counter -->
+      <p class="rounded-xl bg-bark px-4 py-3 text-sm font-semibold text-white dark:bg-wheat dark:text-bark contrast-more:border-2 contrast-more:border-current contrast-more:bg-transparent contrast-more:text-current">Still to do in this view: <span class="after:content-[counter(todo)]"></span> items</p>
+
+      <!-- Shelf map: wide map on big screens (shown above the list), a close-up of the Use first bin on phones (shown below the list) -->
+      <figure class="sm:order-first lg:mx-auto lg:w-full lg:max-w-3xl">
+        <picture>
+          <source media="(prefers-color-scheme: dark) and (width < 40rem)" srcset="media/shelf-close-dark.webp 1x, media/shelf-close-dark@2x.webp 2x" width="640" height="640">
+          <source media="(width < 40rem)" srcset="media/shelf-close.webp 1x, media/shelf-close@2x.webp 2x" width="640" height="640">
+          <source media="(prefers-color-scheme: dark)" srcset="media/shelf-wide-dark.webp 1x, media/shelf-wide-dark@2x.webp 2x" width="1200" height="520">
+          <img src="media/shelf-wide.webp" srcset="media/shelf-wide@2x.webp 2x" width="1200" height="520" class="h-auto w-full rounded-xl" alt="Shelf map of the walk-in fridge. The front of the top shelf is the red Use first bin, holding paneer (use today), coriander (tomorrow) and curd (in 2 days).">
+        </picture>
+        <figcaption class="mt-2 text-xs text-[#6b5f52] dark:text-[#c9bba9] contrast-more:text-current">Where things live: the red Use first bin is at the front of the top shelf.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Chef-only: what to cook with the urgent stock -->
+    <section aria-labelledby="special-title" class="rounded-2xl border border-[#e4ddd2] bg-white p-5 manager:hidden dark:border-[#4a3f35] dark:bg-[#26201b] contrast-more:border-2 contrast-more:border-current print:hidden">
+      <h2 id="special-title" class="text-lg font-bold">Today's special ideas</h2>
+      <ol class="mt-3 list-decimal space-y-2 pl-6 marker:font-bold marker:text-sand dark:marker:text-wheat contrast-more:marker:text-current">
+        <li><strong>Paneer tikka</strong> with the 6 kg of paneer, served with coriander chutney.</li>
+        <li><strong>Pav bhaji</strong> for staff lunch, using the 40 pav buns and 4 kg of the tomatoes.</li>
+        <li><strong>Bread pudding</strong> with the bread loaves and some of the curd.</li>
+      </ol>
+    </section>
+
+    <!-- ===================== FRIDGE CHECK VIDEO ===================== -->
+    <section id="fridge-check" aria-labelledby="video-title" class="scroll-mt-24 rounded-2xl border border-[#e4ddd2] bg-white p-4 target:ring-4 target:ring-wheat sm:p-6 dark:border-[#4a3f35] dark:bg-[#26201b] contrast-more:border-2 contrast-more:border-current print:hidden">
+      <h2 id="video-title" class="text-xl font-bold">Morning fridge check, first in first out</h2>
+      <p class="mt-1 text-sm text-[#6b5f52] dark:text-[#c9bba9] contrast-more:text-current">Chef Asha and Ravi, the store manager, walk through the check in 45 seconds. Captions are on.</p>
+
+      <!-- Bigger screens: the video, with captions styled per speaker -->
+      <video controls preload="none" width="960" height="540" poster="media/fifo-poster.jpg" class="mt-4 h-auto w-full rounded-xl bg-black max-sm:hidden [&::cue]:bg-black/85 [&::cue]:text-white [&::cue(v[voice='Chef_Asha'])]:text-[#ffd66b] [&::cue(v[voice='Ravi'])]:text-[#9be7ff] [&::cue(v[voice='Ravi'])]:italic contrast-more:[&::cue]:bg-black contrast-more:[&::cue]:text-[1.25em]">
+        <source src="media/fifo-check.webm" type="video/webm">
+        <source src="media/fifo-check.mp4" type="video/mp4">
+        <track kind="captions" src="media/fifo-check.en.vtt" srclang="en" label="English" default>
+        Your browser cannot play this video. The steps are written out below.
+      </video>
+
+      <!-- Phones: a still picture and the steps as text, so no mobile data is spent on video -->
+      <div class="mt-4 sm:hidden">
+        <img src="media/fifo-poster.jpg" width="960" height="540" class="h-auto w-full rounded-xl" alt="Title card of the morning fridge check guide.">
+        <ol class="mt-3 list-decimal space-y-1 pl-6 text-sm marker:font-bold marker:text-sand">
+          <li>Open Saveori and look at Use first today.</li>
+          <li>Read every use-by label. Oldest stock goes to the front.</li>
+          <li>Move today's items into the red Use first bin on the top shelf.</li>
+          <li>Cook it today: paneer tikka and coriander chutney.</li>
+          <li>Past its date? Never serve it. Log it as waste.</li>
+          <li>Good surplus goes to the food bank before 4 pm.</li>
+          <li>Tick each item off and print the shift sheet.</li>
+        </ol>
+        <a href="media/fifo-check.mp4" class="mt-3 inline-flex min-h-12 items-center rounded-lg border border-bark px-4 text-sm font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:border-wheat">Watch the video anyway (0.4 MB)</a>
+      </div>
+
+      <details class="group/tx mt-4 rounded-xl border border-[#e4ddd2] p-4 open:bg-[#faf7f2] dark:border-[#4a3f35] dark:open:bg-[#2e261f] contrast-more:border-current">
+        <summary class="cursor-pointer font-semibold marker:text-sand focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700 pointer-coarse:py-3">Read the full transcript</summary>
+        <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-sm">
+          <dt class="font-semibold">Asha</dt><dd>Morning Ravi. Before prep starts, let's check the walk-in fridge.</dd>
+          <dt class="font-semibold italic">Ravi</dt><dd>Sure. Saveori says the paneer and yesterday's dal need attention.</dd>
+          <dt class="font-semibold">Asha</dt><dd>First in, first out. Read every use-by label. Oldest at the front.</dd>
+          <dt class="font-semibold italic">Ravi</dt><dd>I'll move today's items to the top shelf, in the red use first bin.</dd>
+          <dt class="font-semibold">Asha</dt><dd>Paneer goes into today's special, paneer tikka. Coriander becomes chutney.</dd>
+          <dt class="font-semibold italic">Ravi</dt><dd>The dal is past its date, so I'll log it as waste. We never serve it.</dd>
+          <dt class="font-semibold">Asha</dt><dd>Anything good that we can't use, set aside for the food bank pickup before four.</dd>
+          <dt class="font-semibold italic">Ravi</dt><dd>Done. I'll tick each item in Saveori, and print the sheet for the shift.</dd>
+        </dl>
+      </details>
+    </section>
+
+    <!-- ===================== SHIFT SHEET (challenge C2: the printout) ===================== -->
+    <section id="shift-sheet" aria-labelledby="sheet-title" class="scroll-mt-24 rounded-2xl border border-[#e4ddd2] bg-white p-4 target:ring-4 target:ring-wheat sm:p-6 dark:border-[#4a3f35] dark:bg-[#26201b] contrast-more:border-2 contrast-more:border-current print:rounded-none print:border-0 print:bg-white print:p-0">
+      <!-- What the screen shows -->
+      <div class="print:hidden">
+        <h2 id="sheet-title" class="text-xl font-bold">Shift sheet</h2>
+        <p class="mt-1 text-sm">Press <kbd class="rounded border border-current px-1.5 font-mono text-xs">Ctrl</kbd> + <kbd class="rounded border border-current px-1.5 font-mono text-xs">P</kbd> (<kbd class="rounded border border-current px-1.5 font-mono text-xs">⌘</kbd> + <kbd class="rounded border border-current px-1.5 font-mono text-xs">P</kbd> on a Mac). The page turns into one A4 sign-off sheet for the fridge door, listing every item, what to do with it and a box for initials.</p>
+      </div>
+
+      <!-- What the paper shows -->
+      <div class="hidden print:block">
+        <div class="flex items-end justify-between border-b-2 border-black pb-2">
+          <div>
+            <p class="text-[9pt] tracking-[2px]">SAVEORI · FOOD MANAGEMENT</p>
+            <p class="text-[18pt] font-bold">Use-first and donation sheet</p>
+          </div>
+          <p class="text-right text-[9pt]">Thursday 17 December 2026<br>Morning shift · Central kitchen</p>
+        </div>
+        <p class="mt-2">Money at risk today and tomorrow: <strong>₹3,070</strong>. Already lost: <strong>₹480</strong>. Food bank pickup: <strong>not booked, book before 4 pm</strong>.</p>
+
+        <table class="mt-3 w-full border-collapse text-left">
+          <thead>
+            <tr class="border-b-2 border-black">
+              <th class="py-1.5 pr-2">Item</th><th class="pr-2">Where</th><th class="pr-2">Qty</th><th class="pr-2">Use by</th><th class="pr-2">What to do</th><th class="w-[18mm]">Initials</th>
+            </tr>
+          </thead>
+          <tbody class="[&_td]:border-b [&_td]:border-gray-400 [&_td]:py-1.5 [&_td]:pr-2">
+            <tr class="even:bg-gray-100 font-bold"><td>Dal makhani</td><td>Fridge</td><td>4 kg</td><td>Yesterday</td><td>Do not serve. Log as waste.</td><td></td></tr>
+            <tr class="even:bg-gray-100 font-bold"><td>Paneer</td><td>Fridge</td><td>6 kg</td><td>Today</td><td>Paneer tikka special</td><td></td></tr>
+            <tr class="even:bg-gray-100 font-bold"><td>Pav buns</td><td>Dry store</td><td>40 pcs</td><td>Today</td><td>Staff pav bhaji or donate</td><td></td></tr>
+            <tr class="even:bg-gray-100"><td>Fresh coriander</td><td>Fridge</td><td>2 kg</td><td>Tomorrow</td><td>Green chutney</td><td></td></tr>
+            <tr class="even:bg-gray-100"><td>Bread loaves</td><td>Dry store</td><td>6</td><td>Tomorrow</td><td>Bread pudding or donate</td><td></td></tr>
+            <tr class="even:bg-gray-100"><td>Curd</td><td>Fridge</td><td>10 kg</td><td>In 2 days</td><td>Raita, marinade</td><td></td></tr>
+            <tr class="even:bg-gray-100"><td>Tomatoes</td><td>Fridge</td><td>18 kg</td><td>In 3 days</td><td>Gravy base, shorba</td><td></td></tr>
+            <tr class="even:bg-gray-100"><td>Chicken (cleaned)</td><td>Fridge, bottom</td><td>8 kg</td><td>In 4 days</td><td>Keep on bottom shelf</td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="mt-6 grid grid-cols-2 gap-8 text-[9pt]">
+          <p class="border-t border-black pt-1">Fridge temperature at start of shift: ______ °C</p>
+          <p class="border-t border-black pt-1">Checked by (name and signature)</p>
+        </div>
+
+        <p class="mt-5 text-[9pt] font-semibold">Rules and references</p>
+        <ul class="mt-1 list-disc pl-5 text-[9pt] [&_a]:text-black [&_a]:underline [&_a]:after:content-['_('_attr(href)_')'] [&_a]:after:font-mono [&_a]:after:text-[8pt]">
+          <li><a href="https://www.fssai.gov.in/">Food Safety and Standards Authority of India</a></li>
+          <li><a href="https://www.unep.org/resources/report/unep-food-waste-index-report-2024">UNEP Food Waste Index Report 2024</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="mx-auto max-w-6xl px-4 pb-10 text-xs text-[#6b5f52] sm:px-6 dark:text-[#c9bba9] contrast-more:text-current print:hidden">
+    <p>Saveori kitchen guide. All pictures, the video, voices and captions were made for this project. Video voices: espeak-ng (GPL). Font in the pictures: Inter (SIL Open Font License). Styles: Tailwind CSS (MIT).</p>
+    <p class="mt-2"><a href="/" class="underline hover:text-bark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:hover:text-wheat">Back to the Saveori dashboard</a></p>
+  </footer>
+</body>
+</html>

@@ -28,6 +28,7 @@ import {
   CalendarClock,
   Truck,
   Leaf,
+  ChefHat,
 } from "lucide-react";
 
 import InvoiceMediaSection from "./InvoiceMediaSection.jsx";
@@ -183,6 +184,25 @@ function Sidebar({ active, setActive, mobileOpen, setMobileOpen }) {
               );
             })}
           </nav>
+
+          <p className="mb-3 mt-7 px-3 text-[10px] font-semibold tracking-[1.8px]
+            text-[#A99B8C]">
+            KITCHEN
+          </p>
+
+          {/* Plain HTML + CSS page (no JavaScript), served from public/kitchen-guide */}
+          <a
+            href="/kitchen-guide/index.html"
+            className="group flex w-full items-center gap-3 rounded-lg px-3 py-3
+              text-sm text-[#C6B9AC] transition-colors duration-200
+              hover:bg-[#42352A] hover:text-white"
+          >
+            <ChefHat
+              size={18}
+              className="text-[#B8A99A] group-hover:text-[#E0C49B]"
+            />
+            Kitchen guide
+          </a>
         </div>
 
         <div className="mt-auto px-4 pb-5">
