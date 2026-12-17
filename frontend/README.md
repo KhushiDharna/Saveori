@@ -1,16 +1,26 @@
-# React + Vite
+# Saveori dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The main Saveori web app: a food management dashboard with built-in finance tools. See the [project README](../README.md) for an overview.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 with Vite
+- Tailwind CSS v4 through `@tailwindcss/vite` (no separate CSS build step)
+- lucide-react icons
 
-## React Compiler
+## Scripts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server with hot reload |
+| `npm run build` | Build for production into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
 
-## Expanding the ESLint configuration
+## Where things live
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/App.jsx`: the dashboard (sidebar, stats, expiring stock, food waste, revenue, GST, invoices)
+- `src/InvoiceMediaSection.jsx` and `.css`: the invoice guide with video, audio and print slip
+- `src/index.css`: global styles and the Tailwind entry point
+
+The dashboard currently uses sample data defined at the top of `App.jsx`.
