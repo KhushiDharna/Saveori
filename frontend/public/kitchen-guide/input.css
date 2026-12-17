@@ -1,0 +1,59 @@
+/*
+  Saveori Kitchen guide (CSC413-8 Lab 2)
+  Tailwind CSS v4 source file. It is compiled into styles.css by:
+      npm run build:kitchen-guide      (run inside the frontend folder)
+  Every style on the page is a Tailwind utility class written in index.html.
+  This file only adds the Saveori colours, a few named variants and the A4 page size.
+*/
+@import "tailwindcss" source(none);
+@source "./index.html";
+
+/* Saveori brand colours, the same ones the React dashboard uses */
+@theme {
+  --color-bark: #30261e;
+  --color-bark-soft: #4b3c2f;
+  --color-oat: #f7f5f0;
+  --color-sand: #b89a70;
+  --color-wheat: #d2b58c;
+  --color-ink: #29251f;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+/*
+  Named variants.
+  "manager:hidden" means: hide this when the Store manager radio is ticked.
+  They are only short names for a :has() selector, so the HTML stays readable.
+*/
+@custom-variant chef (body:has(#role-chef:checked) &);
+@custom-variant manager (body:has(#role-manager:checked) &);
+
+@custom-variant pick-fridge (body:has(#store-fridge:checked) &);
+@custom-variant pick-freezer (body:has(#store-freezer:checked) &);
+@custom-variant pick-pantry (body:has(#store-pantry:checked) &);
+
+/* A phone held sideways: wide but very short */
+@custom-variant short-landscape {
+  @media (orientation: landscape) and (height < 30rem) {
+    @slot;
+  }
+}
+
+/* No mouse to hover with (finger on a touch screen) */
+@custom-variant no-hover {
+  @media (hover: none) {
+    @slot;
+  }
+}
+
+/* Very sharp screens (2x pixels and up) */
+@custom-variant retina {
+  @media (resolution >= 2dppx) {
+    @slot;
+  }
+}
+
+/* The printed sheet is A4 portrait with small margins */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
